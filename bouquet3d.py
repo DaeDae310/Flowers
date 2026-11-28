@@ -102,4 +102,118 @@ def add(p, d, k):
         p[0] + d[0] * k,
         p[1] + d[1] * k,
         p[2] + d[2] * k
-    ) 
+    )
+
+# BUILD THE FLOWER ARRAGNEMENT
+
+def build_scene():
+
+    # Create repeatable random positions
+    rnd = random.Random(21)
+
+    # Store the flower and stem points
+     pts = []
+
+    # Center of the bouquet
+    neck = ( 0.0, -0.12, 0.0)
+
+    C = (0.0, 0.12. 0.0) 
+    D = 0.65
+
+    # Number of flower heads 
+    N = 10 
+
+    # Golden angle
+    golden = math.pi * (3 - math.sqrt(5))
+
+    # Store flower positions
+    heads = []
+
+    # Calculate the position of each flower
+    for i in  range(N): 
+        el = math.radians(
+           88 - 60 * math.sqrt(i / (N-1))\
+        )
+        az = i * golden 
+        d - ( 
+            math.cos(el) * math.cos(az),
+            math.sin(el),
+            math.cos(el) * math.sin(az) 
+        )
+        pos = add( 
+            C, 
+            d,
+            D * rnd.uniform(0.92, 1.05) 
+        )
+
+        heads.append((pos, norm(d)))
+
+    # Two flower positions will become tulips
+    tulip_slots = {3, 8} 
+
+    # Store the completed flower information
+    flowers= []
+
+    disc_i = 0
+
+    # Assign a flower type and ccolor 
+    for idx, (pos, axis) in enumerate(heads):
+
+        base = add(pos, axis, -0.03) 
+
+        # Create the stem 
+        for j in range(70):
+
+            t = j / 69
+
+            p = (
+                base[0] + (neck[0] - base[0]) * t,
+                base[1] + (neck[1] - base[1]) * t, 
+                base[2] + (neck[2] - base[2]) * t
+          )
+
+           pts.append((
+               p[0], p[1], p[2], 
+               azis[0], 0.0, axis[2],
+             GREENS, -0.15, True, None
+          ))
+
+        # Assign two tulips
+        if idx in tulip_slots: 
+
+           n_t = lens([
+               k for k in tulip_slots if k < idx 
+             })
+
+             flowers.append((
+                 pos, 
+                 "tulip"
+               TULIP_COLORS[n_t % len(TULIP_COLORS)],
+               None,
+               0,
+               0.11
+               rnd.uniform(0, 6.28)
+             ))
+
+        # Assign the other flower types 
+        else:
+
+               petals, center, n_pet = ( 
+                  DISC_TYPES[disc_i % len(DISC_TYPES)]
+               )
+
+              disc_i += 1
+
+              flowers.append((
+                  pos,
+                  "disc" 
+                  petals,
+                  center,
+                  n_pet,
+                  rnd.uniforms(0.12, 0.14), 
+                  rnd.uniforms(0, 6.28)\
+              ))
+
+  # Temporary return values. 
+  # We'll add leaves, wrapping and decoration later
+  return pts, flowers, [], []
